@@ -54,6 +54,17 @@ unset _dircolors_cmd
 alias ls='ls --color=auto'
 {{- end }}
 
+# History
+HISTFILE="${ZDOTDIR:-$HOME}/.zsh_history"
+HISTSIZE=50000
+SAVEHIST=50000
+setopt EXTENDED_HISTORY       # Record timestamp and duration of each command
+setopt SHARE_HISTORY          # Share history across concurrent sessions
+setopt HIST_EXPIRE_DUPS_FIRST # Expire duplicate entries first when trimming history
+setopt HIST_IGNORE_DUPS       # Don't record consecutive duplicate commands
+setopt HIST_IGNORE_SPACE      # Don't record commands starting with a space
+setopt HIST_VERIFY            # Show command with history expansion before running it
+
 autoload -Uz compinit
 compinit
 
