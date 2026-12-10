@@ -12,6 +12,9 @@ vim.opt.expandtab = true -- Use spaces instead of tabs
 -- Disable SmartIndent
 vim.opt.smartindent = false
 
+-- Diffs
+vim.opt.fillchars:append({ diff = " " })
+
 -- Map cu_inl files to cuda files.
 vim.filetype.add({
   extension = {
