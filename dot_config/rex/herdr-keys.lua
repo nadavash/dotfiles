@@ -9,6 +9,7 @@ local function seq(key)
 end
 
 rex.bind(seq(prefix), "pane.send_key", { key = prefix })
+rex.bind(seq("shift+/"), "client.key_hints.show")
 
 -- Workspaces
 rex.bind(seq("g"), "pane.go_to")
@@ -50,6 +51,7 @@ rex.bind(seq("-"), "pane.split", { direction = "down" })
 rex.bind(seq("x"), "pane.close")
 rex.bind(seq("z"), "pane.zoom")
 rex.bind(seq("shift+p"), "pane.rename")
+rex.bind(seq("["), "pane.copy_mode.enter")
 -- Herdr swaps the neighbor; Rex moves the focused pane that way.
 rex.bind(seq("shift+h"), "pane.move.left")
 rex.bind(seq("shift+j"), "pane.move.down")
